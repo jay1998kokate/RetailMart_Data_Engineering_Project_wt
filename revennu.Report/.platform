@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "revennu"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4faf77c-c939-4926-b80a-e0e81a6a57de"
+  }
+}

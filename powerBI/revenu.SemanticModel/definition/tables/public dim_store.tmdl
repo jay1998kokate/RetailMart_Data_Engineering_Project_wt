@@ -1,0 +1,38 @@
+table 'public dim_store'
+	lineageTag: 01f49c70-7e03-4030-9788-a3ebe3d5dba8
+
+	column store_id
+		dataType: string
+		lineageTag: 5904c42e-973f-43b6-9f61-6d7b08f5e7e6
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location
+		dataType: string
+		lineageTag: defb7475-d2e4-4b08-ba98-5dac061e8608
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 35c3e823-40b7-4cfb-ad65-e8bed321f2ea
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_store' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "retailmart_db"),
+				    public_dim_store = Source{[Schema="public",Item="dim_store"]}[Data]
+				in
+				    public_dim_store
+
+	annotation PBI_ResultType = Table
+

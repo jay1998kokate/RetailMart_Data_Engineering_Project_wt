@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 75.199996948242188
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 624.04360945606072,
+            "y": 510.72432537603015
+          },
+          "nodeIndex": "public dim_customer",
+          "nodeLineageTag": "ac116f49-3d2a-45f0-b03a-87f83d77b38c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 195.00933582190464,
+            "y": -50
+          },
+          "nodeIndex": "public dim_product",
+          "nodeLineageTag": "ad63153c-765a-49d3-8be1-f671ead2d747",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 349.3352501333955
+          },
+          "nodeIndex": "public dim_store",
+          "nodeLineageTag": "01f49c70-7e03-4030-9788-a3ebe3d5dba8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 337.05307671230173,
+            "y": 201.39202263483787
+          },
+          "nodeIndex": "public fact_sales",
+          "nodeLineageTag": "ce31a3c5-44b1-4042-891f-1869f64ad410",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 796.00000381469727,
+            "y": 116.40000152587891
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "a6be5e90-d2fc-4956-844a-2d60253a56b0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1142.0436094560607,
+            "y": 328.36216268801508
+          },
+          "nodeIndex": "Date Churn",
+          "nodeLineageTag": "6ee9e9e3-4de7-4300-8c03-5985af62e733",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,58 @@
+table 'public dim_product'
+	lineageTag: ad63153c-765a-49d3-8be1-f671ead2d747
+
+	column product_id
+		dataType: string
+		lineageTag: 33199bd4-64a2-417d-9c6f-4f9437f07036
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 9b76d676-a972-4181-addc-c8ec816ff33d
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 92801e79-a4f0-4cc9-a5b4-3c44392da4d3
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_price
+		dataType: double
+		lineageTag: dbeead34-ba55-40fc-8de0-90e8c4f559e5
+		summarizeBy: none
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column selling_price
+		dataType: double
+		lineageTag: a6205d57-4f64-4ce6-a0ed-e6b79f3d8a2d
+		summarizeBy: none
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "retailmart_db"),
+				    public_dim_product = Source{[Schema="public",Item="dim_product"]}[Data]
+				in
+				    public_dim_product
+
+	annotation PBI_ResultType = Table
+

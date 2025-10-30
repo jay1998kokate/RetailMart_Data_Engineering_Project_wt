@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "revenu"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2950b5bd-3b8f-4ee9-b284-1bcb45b062d6"
+  }
+}

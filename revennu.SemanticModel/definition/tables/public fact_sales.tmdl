@@ -1,0 +1,96 @@
+table 'public fact_sales'
+	lineageTag: ce31a3c5-44b1-4042-891f-1869f64ad410
+
+	measure Measure
+		lineageTag: d9f9b77d-d39a-4ff4-ace1-a65e1aa9559a
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Total Revenue' = SUM(fact_sales.total_amount)
+		lineageTag: c72e44d8-8b41-4ce1-b49c-fb3c922bc48c
+
+	measure 'Total Sales' = SUM('public dim_product'[category])
+		formatString: 0
+		lineageTag: e0da5212-9e6e-49db-ac3c-ffae94035908
+
+	column order_id
+		dataType: string
+		lineageTag: 4424dadc-4aab-49e6-8874-4f8b44cf46af
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8706ae7-e56c-47fa-aa94-272d2475b948
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: e6a6dc97-fe10-4d57-a13f-0eaf42ad1367
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: f8c8641d-000b-4d8b-ad34-f791608f14e3
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: b901032b-0e42-49bd-905d-25aed878aade
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f3340b56-146e-4346-a2f9-6f2a43e1c95a
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: d7efaaaf-aac7-4627-ab3d-79f33b051bb0
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: 6ed0198a-5aca-4190-afd1-f027decdca53
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public fact_sales' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "retailmart_db"),
+				    public_fact_sales = Source{[Schema="public",Item="fact_sales"]}[Data]
+				in
+				    public_fact_sales
+
+	annotation PBI_ResultType = Table
+

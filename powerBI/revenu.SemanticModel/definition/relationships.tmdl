@@ -1,0 +1,16 @@
+relationship AutoDetected_e0d40b74-1f7e-445a-99e2-874ab6d6539c
+	fromColumn: 'public fact_sales'.customer_id
+	toColumn: 'public dim_customer'.customer_id
+
+relationship AutoDetected_7d94a864-505c-495e-99c1-f1b77eaea443
+	fromColumn: 'public fact_sales'.product_id
+	toColumn: 'public dim_product'.product_id
+
+relationship AutoDetected_c0886ce9-56bc-4313-9931-d1ded1648d23
+	fromColumn: 'public fact_sales'.store_id
+	toColumn: 'public dim_store'.store_id
+
+relationship e02937aa-9f7d-2512-e154-90b680ca8cc3
+	fromColumn: 'public fact_sales'.date
+	toColumn: Date.Date
+

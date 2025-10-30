@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["public dim_customer","public dim_product","public fact_sales","public dim_store","Query1","Date Churn","Date"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.140.1577.0 (25.02)+00af0910c5ca19a229c472b0dfc17a2c488f6b0a
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public dim_customer'
+ref table 'public dim_product'
+ref table 'public fact_sales'
+ref table DateTableTemplate_c5359086-fbe1-40a8-876b-a956bf7e245b
+ref table 'public dim_store'
+ref table 'Date Churn'
+ref table Date
+ref table LocalDateTable_147310bd-8609-436f-bd9b-bc68ad423403
+ref table LocalDateTable_146a074d-cd72-4c74-bc91-b1b52b7e1f8e
+ref table LocalDateTable_9d820b39-9bb2-4b23-92d5-a28470b2732c
+ref table LocalDateTable_7c405fa0-b522-42ef-8925-80a49f4d1056
+
+ref cultureInfo en-US
+

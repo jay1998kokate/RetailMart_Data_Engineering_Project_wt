@@ -1,0 +1,36 @@
+relationship AutoDetected_e0d40b74-1f7e-445a-99e2-874ab6d6539c
+	fromColumn: 'public fact_sales'.customer_id
+	toColumn: 'public dim_customer'.customer_id
+
+relationship AutoDetected_7d94a864-505c-495e-99c1-f1b77eaea443
+	fromColumn: 'public fact_sales'.product_id
+	toColumn: 'public dim_product'.product_id
+
+relationship AutoDetected_c0886ce9-56bc-4313-9931-d1ded1648d23
+	fromColumn: 'public fact_sales'.store_id
+	toColumn: 'public dim_store'.store_id
+
+relationship 3e0607b8-c359-49c2-a46f-536dcdd23fe0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_147310bd-8609-436f-bd9b-bc68ad423403.Date
+
+relationship 4d5e9fb7-0b25-4c80-b6b3-e0610653c705
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.WeekEnding
+	toColumn: LocalDateTable_146a074d-cd72-4c74-bc91-b1b52b7e1f8e.Date
+
+relationship 47f5be0e-f4e3-4aaa-96d9-a81acf7cbb44
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.WeekStarting
+	toColumn: LocalDateTable_9d820b39-9bb2-4b23-92d5-a28470b2732c.Date
+
+relationship 64e986bc-cbbe-4973-998e-8121b97c243e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.MonthEnding
+	toColumn: LocalDateTable_7c405fa0-b522-42ef-8925-80a49f4d1056.Date
+
+relationship e02937aa-9f7d-2512-e154-90b680ca8cc3
+	fromColumn: 'public fact_sales'.date
+	toColumn: Date.Date
+

@@ -1,0 +1,56 @@
+table 'public dim_customer'
+	lineageTag: ac116f49-3d2a-45f0-b03a-87f83d77b38c
+
+	column customer_id
+		dataType: string
+		lineageTag: bbf14e64-1af7-438a-9dde-95e6ecc004b9
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 647d6fd2-1a6c-4459-a3f4-22925e90b955
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 05f46bd1-739c-4f18-b44f-8e78692c616e
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 2ebb0732-b5a6-454c-95bf-50cdb8ce6389
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: double
+		lineageTag: 9fe61b1e-d71f-4e58-8b92-f2f4849201a3
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public dim_customer' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "retailmart_db"),
+				    public_dim_customer = Source{[Schema="public",Item="dim_customer"]}[Data]
+				in
+				    public_dim_customer
+
+	annotation PBI_ResultType = Table
+
